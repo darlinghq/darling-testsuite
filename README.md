@@ -21,12 +21,26 @@ This project is [REUSE-compliant](https://reuse.software/).
 
 ## How To Build & Run
 
-Make sure the following dependencies are installed
-* [CMake](https://cmake.org/)
+The test suite is built on macOS. You need:
+* [CMake](https://cmake.org/) 3.29 or newer
+* [Ninja](https://ninja-build.org/)
+* Xcode or its command line tools
 
 ```
 mkdir build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -GNinja
 ninja
-ninja test
+DARLING_TESTSUITE_RESOURCE_PATH="$PWD/.." ninja test
 ```
+
+`ninja test` runs the automated tests on the Mac. To get a copy that you can take to another system, such as [Darling](https://github.com/darlinghq/darling), install it into a directory:
+
+```
+cmake --install . --prefix install
+```
+
+The programs are in `install/darling-testsuite/testcase`. Some are in subdirectories for their [type of test case](CONTRIBUTING.md#types-of-test-cases). Run them from the `testcase` directory, so that they find their files in `../resource`. The CI workflow uploads `install/darling-testsuite` as the `darling-testsuite.tar.gz` artifact.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
